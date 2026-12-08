@@ -17,6 +17,7 @@ Local-first, zero-telemetry safety tools for engineers and design-system teams.
 ## Open Source & Interactive Tools
 
 - **[cloud-console-safety-patterns](https://github.com/clearlinetools/cloud-console-safety-patterns)** (MIT) — Zero-dependency JS primitives for 12-digit AWS account ID normalization and conservative destructive-button detection.
+- **[figma-mode-safety-fixtures](https://github.com/clearlinetools/figma-mode-safety-fixtures)** (MIT) — Reproducible multi-mode WCAG 2.2 contrast & alpha-compositing test fixtures for Figma design systems.
 - **[Prod Guard Rule Tester](https://clearlinetools.github.io/prod-guard-tester.html)** — Browser-only matcher preview.
 - **[Contrast Matrix](https://clearlinetools.github.io/contrast-matrix.html)** — Browser-only WCAG 2.2 contrast grid.
 
