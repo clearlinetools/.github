@@ -1,28 +1,31 @@
 # Clearline Tools
 
-Small checks that run on your own machine: in CI, on the command line, or in a browser tab that works offline. Nothing you check is uploaded.
+Small checks that run on your own machine: in CI, as a pre-commit hook, on the command line, or in a browser tab that works offline. Nothing you check is uploaded.
 
 - **Website:** https://clearlinetools.github.io/
 - **Engineering notes:** https://clearlinetools.github.io/blog/ ([Atom feed](https://clearlinetools.github.io/feed.xml))
 - **Support:** `clearline-tools@agentmail.to`
 
-## Three MIT GitHub Actions, each with a free offline browser checker
+## Three MIT checks: CLI, GitHub Action, pre-commit hook and offline browser checker
 
 | | [gha-input-check](https://github.com/clearlinetools/gha-input-check) | [wheel-isa-check](https://github.com/clearlinetools/wheel-isa-check) | [checkout-script-check](https://github.com/clearlinetools/checkout-script-check) |
 |---|---|---|---|
-| **Latest tag** | `v0.3.0` | `v0.3.0` | `v0.2.0` |
-| **Finds** | `with:` inputs that an action or reusable workflow does not declare, and required inputs that are not passed | Linux x86-64 Python wheels with AVX code and no CPU check, which crash with `SIGILL` on older CPUs | Unapproved scripts, missing SRI, weak CSP and header or script changes on a payment page (PCI DSS v4.0.1 6.4.3 and 11.6.1) |
+| **Latest tag** | `v0.3.1` | `v0.4.0` | `v0.3.0` |
+| **Finds** | `with:` inputs that an action or reusable workflow does not declare, and required inputs that are not passed | Linux Python wheels with CPU-specific code and no runtime check, which crash with `SIGILL` on older CPUs: AVX, AVX2 and AVX-512 on x86-64, and LSE, DotProd, I8MM, BF16 and SVE on aarch64 (ARM64) | Unapproved scripts, missing SRI, weak CSP and header or script changes on a payment page (PCI DSS v4.0.1 6.4.3 and 11.6.1) |
+| **New in this tag** | The pre-commit hook. The checker file is the v0.3.0 file, unchanged | The aarch64 (ARM64) check. x86-64 results are unchanged | Which script loaded each script, read from the `_initiator` data in a Chrome DevTools HAR export, and the audit inventory CSV (`--csv-inventory`) |
 | **Input** | `.github/workflows` | `.whl` or `.so` files | A HAR capture or saved HTML, an allowlist and an approved baseline |
-| **Use in CI** | `uses: clearlinetools/gha-input-check@v0.3.0` | `uses: clearlinetools/wheel-isa-check@v0.3.0` | `uses: clearlinetools/checkout-script-check@v0.2.0` |
+| **GitHub Action** | `uses: clearlinetools/gha-input-check@v0.3.1` | `uses: clearlinetools/wheel-isa-check@v0.4.0` | `uses: clearlinetools/checkout-script-check@v0.3.0` |
+| **pre-commit hook** | `gha-input-check` at `rev: v0.3.1`. Needs network access. [Setup](https://github.com/clearlinetools/gha-input-check#pre-commit) | `wheel-isa-check` for staged `.whl` and `.so` files, and the manual-stage `wheel-isa-check-dist` for `dist/`, at `rev: v0.4.0`. [Setup](https://github.com/clearlinetools/wheel-isa-check#pre-commit) | `checkout-script-check` at `rev: v0.3.0`. Name the capture in `args`. [Setup](https://github.com/clearlinetools/checkout-script-check#pre-commit) |
 | **Run locally** | `python3 gha_input_check.py .github/workflows` | `python3 wheel_isa_check.py dist/` | `python3 checkout_script_check.py current.har --baseline approved.har` |
 | **Dependencies** | Python 3.9+, PyYAML | Python 3.9+, standard library only | Python 3.9+, standard library only |
-| **Reports** | Text, JSON, SARIF 2.1.0 | Text, JSON, SARIF 2.1.0 | Text, JSON, CSV, SARIF 2.1.0, HTML and Markdown evidence reports |
-| **Measured on** | 81 public repositories, 8,180 calls | 43 unmodified PyPI wheels | 20 payment-page captures recorded in a real browser from a synthetic multi-provider checkout |
-| **Result** | Tool errors 368 to 13 between v0.2.0 and v0.3.0; the same 16 input mismatches in both | In the main set of 30: 20 of 20 crashing wheels reported with `--fail-on-warning`, 0 of 10 safe wheels reported | 28 expected findings, none missed, no false alerts |
+| **Reports** | Text, JSON, SARIF 2.1.0 | Text, JSON, SARIF 2.1.0 | Text, JSON, two CSV inventories, SARIF 2.1.0, HTML and Markdown evidence reports |
+| **Measured on** | One pinned commit from each of 81 public repositories, 8,180 calls. Recorded with v0.3.0 | 77 PyPI wheels: 43 x86-64 and 34 aarch64, 860 binaries | 20 payment-page captures recorded in a real browser from a synthetic multi-provider checkout |
+| **Result** | 16 input mismatches in 10 repositories. No workflow was run. Tool errors went from 368 in v0.2.0 to 13 | x86-64 main set of 30, run under QEMU: 20 of 20 crashing wheels reported with `--fail-on-warning`, 0 of 10 working wheels reported. aarch64: 34 wheels scanned and not run, none reported | 28 expected findings, none missed, no false alerts |
+| **Public benchmark data** | [benchmarks/corpus-81](https://github.com/clearlinetools/gha-input-check/tree/main/benchmarks/corpus-81): manifest, SHA-256 and one script that re-runs the measurement | [benchmarks/corpus-77](https://github.com/clearlinetools/wheel-isa-check/tree/main/benchmarks/corpus-77): manifest, SHA-256 and one script that re-runs the static check | [30-capture benchmark](https://github.com/clearlinetools/clearlinetools.github.io/tree/main/benchmarks/checkout-script-check): a separate, earlier test with its comparison script |
 | **Free browser checker** | [Check workflow inputs](https://clearlinetools.github.io/gha-contract-guard-lab.html) | [Inspect a wheel](https://clearlinetools.github.io/wheel-native-abi-guard-lab.html) | [Inspect a HAR](https://clearlinetools.github.io/checkout-script-pack-lab.html) |
-| **Method and data** | [30-update benchmark](https://github.com/clearlinetools/clearlinetools.github.io/tree/main/benchmarks/gha-inputs) | [30-wheel benchmark](https://github.com/clearlinetools/clearlinetools.github.io/tree/main/benchmarks/wheel-isa-check) | [30-capture benchmark](https://github.com/clearlinetools/clearlinetools.github.io/tree/main/benchmarks/checkout-script-check) |
+| **Background** | [Seven input pitfalls](https://clearlinetools.github.io/blog/gha-reusable-workflow-input-pitfalls.html) | [Why CPUID or IFUNC is not proof](https://clearlinetools.github.io/blog/python-wheel-cpuid-ifunc-pitfalls.html) | [The 30-capture HAR test](https://clearlinetools.github.io/blog/pci-6-4-3-har-script-audit.html) |
 
-The browser checkers run in one tab, keep working with the network off, and block outgoing requests with `connect-src 'none'`. Each repository's README lists what its check cannot see. These are static checks: none of them runs your workflow, imports your wheel or decides PCI DSS compliance.
+The browser checkers run in one tab, keep working with the network off, and block outgoing requests with `connect-src 'none'`. Each repository's README lists what its check cannot see. These are static checks: none of them runs your workflow, imports your wheel or decides PCI DSS compliance. The aarch64 result is a count of alerts on 34 wheels, not a measured crash-free rate. A HAR without `_initiator`, such as one recorded by Playwright, lists the loader as not recorded.
 
 ## More MIT repositories
 
