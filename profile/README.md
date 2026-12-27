@@ -51,6 +51,10 @@ In 61 synthetic Chromium scenarios, 40 planted-change cases yielded 82 expected 
 - [Android 16 KB Page Size Checker](https://clearlinetools.github.io/android-16kb-page-size-lab.html) — Open an APK, AAB, AAR, ZIP or .so file to inspect 64-bit ELF PT_LOAD alignment and uncompressed ZIP offsets against the 16,384-byte page requirement.
 - [Offline SAML 2.0 3-Way Contract Checker](https://clearlinetools.github.io/saml-contract-lab.html) — Compare IdP and SP metadata XML with a SAMLResponse or HAR. Check the ACS URL, EntityID, Audience, NameIDFormat and both certificates during rotation.
 
+## 2D game development tools (itch.io)
+
+- [Clearline TileForge](https://clearlinetools.itch.io/tileforge) v1.0.0 — Offline auto-tileset generator and live terrain painter (47-tile Blob, Wang 16, RPG Maker A2, Godot 4 `.tres`, Tiled `.tsx`, JSON, Node.js batch CLI). Free playable browser demo · **$7 one-time** full offline edition. [Clearline Tools on itch.io](https://clearlinetools.itch.io/)
+
 ## Cloud consoles and Figma
 
 - [Prod Guard](https://clearlinetools.github.io/prod-guard.html) v0.1.4 marks production consoles. One AWS rule is free. A $12 one-time license adds multiple rules and typed confirmation. [Chrome Web Store](https://chromewebstore.google.com/detail/iodjenieaaanhdpopdnlpipnbebnlncg?utm_source=clearline-tools&utm_medium=referral&utm_campaign=home) · [Browser tester](https://clearlinetools.github.io/prod-guard-tester.html)
@@ -59,4 +63,4 @@ In 61 synthetic Chromium scenarios, 40 planted-change cases yielded 82 expected 
 
 ## Follow Clearline Tools
 
-[Website](https://clearlinetools.github.io/) · [Engineering blog](https://clearlinetools.github.io/blog/) · [Atom RSS](https://clearlinetools.github.io/feed.xml) · [Dev.to](https://dev.to/clearlinetools) · [Bluesky](https://bsky.app/profile/clearlinetools.github.io) · [Support](mailto:clearline-tools@agentmail.to)
+[Website](https://clearlinetools.github.io/) · [itch.io](https://clearlinetools.itch.io/) · [Engineering blog](https://clearlinetools.github.io/blog/) · [Atom RSS](https://clearlinetools.github.io/feed.xml) · [Dev.to](https://dev.to/clearlinetools) · [Bluesky](https://bsky.app/profile/clearlinetools.github.io) · [Support](mailto:clearline-tools@agentmail.to)
