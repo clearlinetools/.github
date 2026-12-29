@@ -55,6 +55,7 @@ In 61 synthetic Chromium scenarios, 40 planted-change cases yielded 82 expected 
 
 - [Clearline TileForge](https://clearlinetools.itch.io/tileforge) v1.0.0 — Offline auto-tileset generator and live terrain painter (47-tile Blob, Wang 16, RPG Maker A2, Godot 4 `.tres`, Tiled `.tsx`, JSON, Node.js batch CLI). Free playable browser demo · **$7 one-time** full offline edition. [Clearline Tools on itch.io](https://clearlinetools.itch.io/)
 - [Clearline FXForge](https://clearlinetools.itch.io/fxforge) v1.0.0 — Offline pixel-art VFX and particle sprite-sheet studio (6 procedural effects, 16–64 px frames, PNG, animated GIF89a, Godot 4 `SpriteFrames` `.tres`, Aseprite-style JSON, Node.js batch CLI). Free playable browser demo · **$7 one-time** full offline edition.
+- [Clearline UIForge](https://clearlinetools.itch.io/uiforge) v1.0.0 — Offline pixel-art 9-slice GUI, RPG Maker MV/MZ `Window.png` (192×192), button states and HP/MP bar studio (6 themes, 1×–4× PNGs, Godot 4 `StyleBoxTexture` & `Theme` `.tres`, CSS `border-image`, JSON, Node.js batch CLI). Free playable browser demo · **$7 one-time** full offline edition.
 
 ## Cloud consoles and Figma
 
